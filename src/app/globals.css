@@ -14,10 +14,12 @@
   --muted-light: #d1d5db;
   --red: #ff2a36;
   --red-deep: #c8101c;
+  --red-hover: #e01e2a;
   --red-light: #ff606b;
   --red-subtle: rgba(255, 42, 54, 0.12);
   --red-glow-subtle: rgba(255, 42, 54, 0.14);
   --glow: 0 0 6px rgba(255, 42, 54, 0.9), 0 0 22px rgba(255, 42, 54, 0.55), 0 0 48px rgba(255, 42, 54, 0.3);
+  --glow-sm: 0 0 12px rgba(255, 42, 54, 0.35);
   --glow-soft: 0 0 15px rgba(255, 42, 54, 0.28);
   --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
   --glass-border: rgba(255, 110, 118, 0.35);
@@ -41,10 +43,12 @@
   --muted-light: #475569;
   --red: #e11d2e;
   --red-deep: #b91c1c;
+  --red-hover: #be123c;
   --red-light: #f87171;
   --red-subtle: rgba(225, 29, 46, 0.08);
   --red-glow-subtle: rgba(225, 29, 46, 0.05);
   --glow: 0 4px 18px rgba(225, 29, 46, 0.25), 0 0 10px rgba(225, 29, 46, 0.15);
+  --glow-sm: 0 2px 10px rgba(225, 29, 46, 0.22);
   --glow-soft: 0 4px 14px rgba(225, 29, 46, 0.12);
   --card-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
   --glass-border: rgba(225, 29, 46, 0.25);
@@ -63,6 +67,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -73,7 +78,7 @@ body {
   font-family: var(--font-main);
   line-height: 1.6;
   font-size: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
   min-height: 100vh;
 }

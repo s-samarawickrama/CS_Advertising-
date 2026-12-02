@@ -166,7 +166,7 @@ export default function ContactSection() {
 
         dd {
           margin: 4px 0 0;
-          font-size: 21px;
+          font-size: clamp(16.5px, 2.2vw, 21px);
           font-weight: 700;
           color: var(--text);
           overflow-wrap: anywhere;
@@ -188,7 +188,7 @@ export default function ContactSection() {
           color: var(--red);
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 900px) {
           .contact-grid {
             grid-template-columns: 1fr;
             gap: 40px;

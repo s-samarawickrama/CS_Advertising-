@@ -269,6 +269,17 @@ export default function BrandStylesSection() {
           font-size: 22px;
           font-weight: 800;
           color: var(--text);
+          transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .tile:hover h3 {
+          color: #ffffff;
+          text-shadow: var(--glow);
+        }
+
+        :global([data-theme="light"]) .tile:hover h3 {
+          color: #0f172a;
+          text-shadow: 0 0 14px rgba(225, 29, 46, 0.35);
         }
 
         .tile p {
@@ -278,10 +289,30 @@ export default function BrandStylesSection() {
           line-height: 1.5;
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 1024px) {
           .stack {
-            flex-direction: column;
-            align-items: center;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            padding: 16px 0 8px;
+          }
+          .tile {
+            width: 100%;
+            margin: 0;
+            min-height: 300px;
+          }
+          .tile:nth-child(n) {
+            transform: none !important;
+          }
+          .tile:hover {
+            transform: translateY(-8px) scale(1.01) !important;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .stack {
+            grid-template-columns: 1fr;
+            justify-items: center;
             gap: 18px;
           }
           .tile {
@@ -289,9 +320,6 @@ export default function BrandStylesSection() {
             max-width: 340px;
             margin: 0;
             min-height: 280px;
-          }
-          .tile:nth-child(n) {
-            transform: none !important;
           }
         }
       `}</style>

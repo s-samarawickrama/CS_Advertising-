@@ -2,26 +2,10 @@
 
 export default function Footer() {
   return (
-    <footer
-      style={{
-        padding: "36px 0",
-        color: "var(--muted)",
-        fontSize: "14.5px",
-        borderTop: "1px solid var(--line)",
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "12px",
-        }}
-      >
+    <footer className="site-footer">
+      <div className="container footer-inner">
         <div>© 2026 CS Advertising. Your visibility is your success.</div>
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+        <div className="footer-links">
           <a
             href="https://maps.app.goo.gl/bKx8XBbLHe53FMZT8?g_st=aw"
             target="_blank"
@@ -41,6 +25,36 @@ export default function Footer() {
           </a>
         </div>
       </div>
+
+      <style jsx>{`
+        .site-footer {
+          padding: 36px 0;
+          color: var(--muted);
+          font-size: 14.5px;
+          border-top: 1px solid var(--line);
+        }
+
+        .footer-inner {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .footer-links {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+          .site-footer {
+            padding-bottom: 92px;
+          }
+        }
+      `}</style>
     </footer>
   );
 }

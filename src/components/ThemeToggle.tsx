@@ -1,31 +1,71 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [mounted, setMounted] = useState(false);
+type Theme = "dark" | "light";
 
-  useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("cs_theme") as "dark" | "light" | null;
-    if (saved) {
-      setTheme(saved);
-      document.documentElement.setAttribute("data-theme", saved);
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initial = prefersDark ? "dark" : "light";
-      setTheme(initial);
-      document.documentElement.setAttribute("data-theme", initial);
+const THEME_EVENT = "cs-theme-change";
+
+function getThemeSnapshot(): Theme {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+function getServerSnapshot(): Theme {
+  return "dark";
+}
+
+function subscribeTheme(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+
+  const handleStorage = (e: StorageEvent) => {
+    if (e.key === "cs_theme") {
+      const next: Theme = e.newValue === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      callback();
     }
-  }, []);
+  };
+
+  window.addEventListener(THEME_EVENT, callback);
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getMountedSnapshot() {
+  return true;
+}
+
+function getMountedServerSnapshot() {
+  return false;
+}
+
+function subscribeEmpty() {
+  return () => {};
+}
+
+export default function ThemeToggle() {
+  const mounted = useSyncExternalStore(
+    subscribeEmpty,
+    getMountedSnapshot,
+    getMountedServerSnapshot
+  );
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerSnapshot
+  );
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
+    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", nextTheme);
-    localStorage.setItem("cs_theme", nextTheme);
+    try {
+      localStorage.setItem("cs_theme", nextTheme);
+    } catch {}
+    window.dispatchEvent(new Event(THEME_EVENT));
   };
 
   if (!mounted) {
@@ -34,7 +74,9 @@ export default function ThemeToggle() {
         type="button"
         aria-label="Toggle theme"
         className="theme-toggle-btn"
-      />
+      >
+        <Sun size={18} strokeWidth={2} />
+      </button>
     );
   }
 

@@ -127,11 +127,12 @@ export default function ServicesSection() {
           font-weight: 800;
           color: var(--text);
           letter-spacing: -0.01em;
-          transition: color 0.2s ease;
+          transition: color 0.2s ease, text-shadow 0.2s ease;
         }
 
         .card:hover h3 {
           color: #ffffff;
+          text-shadow: var(--glow);
         }
 
         :global([data-theme="light"]) .card {
@@ -162,6 +163,7 @@ export default function ServicesSection() {
 
         :global([data-theme="light"]) .card:hover h3 {
           color: var(--text);
+          text-shadow: 0 0 14px rgba(225, 29, 46, 0.35);
         }
 
         :global([data-theme="light"]) .card:hover p {

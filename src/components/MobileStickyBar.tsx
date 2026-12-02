@@ -7,8 +7,6 @@ export default function MobileStickyBar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Hide during first frame (hero section) so only 2 buttons are visible.
-      // Reveal down buttons smoothly when scrolling down past the hero.
       const scrollY = window.scrollY || document.documentElement.scrollTop;
       setShowBar(scrollY > 300);
     };
@@ -32,7 +30,6 @@ export default function MobileStickyBar() {
         WebkitBackdropFilter: "blur(14px)",
         borderTop: "1px solid var(--line)",
         padding: "10px 16px calc(10px + env(safe-area-inset-bottom, 0px))",
-        display: "none",
         gap: "10px",
         boxShadow: "0 -4px 20px rgba(0,0,0,0.3)",
       }}
@@ -70,9 +67,12 @@ export default function MobileStickyBar() {
       </a>
 
       <style jsx>{`
+        .mobile-sticky-bar {
+          display: none;
+        }
         @media (max-width: 768px) {
           .mobile-sticky-bar {
-            display: flex !important;
+            display: flex;
             transform: translateY(115%);
             opacity: 0;
             pointer-events: none;

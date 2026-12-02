@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { CheckCircle2, ShieldCheck, MapPin, User, Sparkles, Hammer } from "lucide-react";
+import { CheckCircle2, MapPin, User, Sparkles } from "lucide-react";
 
 export default function AboutSection() {
   const highlights = [

@@ -239,15 +239,12 @@ export default function PortfolioSection() {
 
         .track {
           display: grid;
-          grid-auto-flow: column;
-          grid-auto-columns: minmax(280px, 1fr);
-          gap: 18px;
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          scrollbar-width: none;
-          padding: 24px 10px 24px;
-          margin-top: -16px;
-          margin-bottom: -16px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+          overflow: visible;
+          padding: 28px 0;
+          margin-top: -12px;
+          margin-bottom: -12px;
         }
 
         .track::-webkit-scrollbar {
@@ -255,28 +252,54 @@ export default function PortfolioSection() {
         }
 
         figure {
+          position: relative;
           margin: 0;
           border: 1px solid var(--line);
           background: var(--panel);
-          border-radius: 10px;
+          border-radius: 14px;
           overflow: hidden;
           scroll-snap-align: center;
-          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
           display: flex;
           flex-direction: column;
-          justifyContent: space-between;
+          justify-content: space-between;
+          cursor: pointer;
+        }
+
+        figure::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: 14px;
+          pointer-events: none;
+          opacity: 0;
+          background: radial-gradient(320px 180px at 50% 0%, rgba(255, 42, 54, 0.24), transparent 72%);
+          box-shadow: inset 0 0 30px rgba(255, 42, 54, 0.25);
+          transition: opacity 0.35s ease;
         }
 
         figure:hover {
-          transform: translateY(-6px) rotate(-0.5deg);
-          border-color: var(--red);
-          box-shadow: 0 0 16px rgba(255, 42, 54, 0.45), 0 0 32px rgba(255, 42, 54, 0.2);
+          transform: translateY(-12px) scale(1.02);
+          z-index: 10;
+          border-color: rgba(255, 110, 118, 0.85);
+          background: linear-gradient(135deg, rgba(255, 42, 54, 0.16), rgba(255, 255, 255, 0.03) 60%), #080808;
+          box-shadow: inset 0 0 30px rgba(255, 42, 54, 0.25), 0 0 50px rgba(255, 42, 54, 0.45);
+        }
+
+        figure:hover::after {
+          opacity: 1;
+        }
+
+        :global([data-theme="light"]) figure::after {
+          background: radial-gradient(320px 180px at 50% 0%, rgba(225, 29, 46, 0.12), transparent 72%);
+          box-shadow: none;
         }
 
         :global([data-theme="light"]) figure:hover {
-          border-color: var(--red);
-          box-shadow: 0 6px 22px rgba(225, 29, 46, 0.28);
-          transform: translateY(-4px);
+          border-color: rgba(225, 29, 46, 0.55);
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92) 60%), #ffffff;
+          box-shadow: 0 16px 40px rgba(225, 29, 46, 0.22);
+          transform: translateY(-10px) scale(1.02);
         }
 
         .card-media {
@@ -287,22 +310,40 @@ export default function PortfolioSection() {
         }
 
         .card-media :global(img) {
-          transition: transform 0.3s ease;
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
         }
 
         figure:hover .card-media :global(img) {
-          transform: scale(1.05);
+          transform: scale(1.06);
+          filter: drop-shadow(0 8px 25px rgba(255, 42, 54, 0.4));
+        }
+
+        :global([data-theme="light"]) figure:hover .card-media :global(img) {
+          filter: drop-shadow(0 8px 22px rgba(225, 29, 46, 0.25));
         }
 
         figcaption {
+          position: relative;
+          z-index: 2;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 14px 18px;
+          padding: 16px 18px;
           border-top: 1px solid var(--line);
           color: var(--muted);
           font-size: 15px;
           background: var(--panel);
+          transition: border-color 0.35s ease, background 0.35s ease;
+        }
+
+        figure:hover figcaption {
+          border-top-color: rgba(255, 110, 118, 0.45);
+          background: linear-gradient(180deg, rgba(255, 42, 54, 0.1), rgba(13, 13, 15, 0.94));
+        }
+
+        :global([data-theme="light"]) figure:hover figcaption {
+          border-top-color: rgba(225, 29, 46, 0.25);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.98));
         }
 
         figcaption strong {
@@ -310,20 +351,21 @@ export default function PortfolioSection() {
           color: var(--text);
           font-size: 17px;
           font-weight: 800;
-          transition: color 0.25s ease;
+          transition: color 0.25s ease, text-shadow 0.25s ease;
         }
 
         figure:hover figcaption strong {
-          color: var(--red);
-          text-shadow: 0 0 10px rgba(255, 42, 54, 0.45);
+          color: #ffffff;
+          text-shadow: var(--glow);
         }
 
         :global([data-theme="light"]) figure:hover figcaption strong {
           color: var(--red-deep);
-          text-shadow: none;
+          text-shadow: 0 0 14px rgba(225, 29, 46, 0.35);
         }
 
         .meter {
+          display: none;
           height: 3px;
           background: var(--line);
           margin-top: 28px;
@@ -477,28 +519,23 @@ export default function PortfolioSection() {
           transform: translateY(-2px);
         }
 
-        @media (max-width: 820px) {
-          figure.is-active {
-            transform: translateY(-4px);
-            border-color: var(--red);
-            box-shadow: 0 0 14px rgba(255, 42, 54, 0.45), 0 0 28px rgba(255, 42, 54, 0.2);
+        @media (max-width: 1024px) {
+          .track {
+            grid-template-columns: none;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(280px, 62%);
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding: 36px 14px;
+            margin: -20px -14px;
           }
-          :global([data-theme="light"]) figure.is-active {
-            border-color: var(--red);
-            box-shadow: 0 6px 20px rgba(225, 29, 46, 0.28);
-            transform: translateY(-3px);
+          .meter {
+            display: block;
           }
-          figure.is-active .card-media :global(img) {
-            transform: scale(1.04);
-          }
-          figure.is-active figcaption strong {
-            color: var(--red);
-            text-shadow: 0 0 10px rgba(255, 42, 54, 0.45);
-          }
-          :global([data-theme="light"]) figure.is-active figcaption strong {
-            color: var(--red-deep);
-            text-shadow: none;
-          }
+        }
+
+        @media (max-width: 900px) {
           .banner {
             grid-template-columns: 1fr;
             gap: 0;
@@ -510,6 +547,39 @@ export default function PortfolioSection() {
           }
           .txt {
             padding: 24px 24px 32px;
+          }
+        }
+
+        @media (max-width: 820px) {
+          .track {
+            grid-auto-columns: minmax(270px, 84%);
+          }
+          figure.is-active {
+            transform: translateY(-8px) scale(1.015);
+            border-color: rgba(255, 110, 118, 0.85);
+            box-shadow: inset 0 0 30px rgba(255, 42, 54, 0.25), 0 0 42px rgba(255, 42, 54, 0.4);
+          }
+          figure.is-active::after {
+            opacity: 1;
+          }
+          :global([data-theme="light"]) figure.is-active {
+            border-color: rgba(225, 29, 46, 0.55);
+            box-shadow: 0 14px 32px rgba(225, 29, 46, 0.22);
+            transform: translateY(-6px) scale(1.01);
+          }
+          figure.is-active .card-media :global(img) {
+            transform: scale(1.05);
+          }
+          figure.is-active figcaption {
+            border-top-color: rgba(255, 110, 118, 0.45);
+          }
+          figure.is-active figcaption strong {
+            color: #ffffff;
+            text-shadow: var(--glow);
+          }
+          :global([data-theme="light"]) figure.is-active figcaption strong {
+            color: var(--red-deep);
+            text-shadow: 0 0 14px rgba(225, 29, 46, 0.35);
           }
         }
       `}</style>

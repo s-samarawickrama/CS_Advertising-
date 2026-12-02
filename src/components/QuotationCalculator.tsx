@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, MessageSquare, Sparkles, Send, CheckCircle2, Info } from "lucide-react";
+import { Calculator, Send } from "lucide-react";
 
 const signTypes = [
   { id: "led", name: "LED Sign Board", basePerSqFt: 2800, maxBase: 3800, badge: "Most Popular" },
@@ -172,7 +172,7 @@ export default function QuotationCalculator() {
                 <label style={labelStyle}>4. Illumination</label>
                 <select
                   value={illumination}
-                  onChange={(e) => setIllumination(e.target.value as any)}
+                  onChange={(e) => setIllumination(e.target.value as "front" | "halo" | "neon" | "none")}
                   style={{
                     width: "100%",
                     padding: "9px 12px",
